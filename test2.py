@@ -19,5 +19,4 @@ harper     =  Player("P109", "SB Harper", "Quetta Gladiators", "BAT", 7.5)
 shadab     =  Player("P029", "Shadab Khan", "Islamabad United", "AR", 10.5)
 
 for player in [babar, mendis, roy, harper, shadab]:
-
- print(player)
+    print(player)    
