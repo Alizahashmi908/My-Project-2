@@ -1,4 +1,4 @@
-from alizahashmi_dugout.loader  import load_player, load_team
+from alizahashmi_dugout.loader   import load_player, load_team,  load_teams
 
 
 def show_pool(players):
@@ -26,17 +26,43 @@ def show_team(team):
     print(f"Captain: {team.captain.name}, Vice-captain: {team.vice_captain.name}")
  
  
+#  def main():
+#     players = load_player("data 1\\players.csv")
+#     show_pool(players)
+#     team = load_team("data 1\\my_team.csv" ,players) 
+#     show_team(team)
 
 def main():
     players = load_player("data 1\\players.csv")
     show_pool(players)
-    team = load_team("data 1\\my_team.csv" ,players) 
-    show_team(team)
+    teams = load_teams("data 1\\sample_teams.csv", players)
+    legal = []
+    illegal = []
+    for team in teams:
+        show_team(team)
+        errors = team.check_rules()
+        if errors:
+            illegal.append(team)
+            print("ILLEGAL:")
+            for error in errors:
+                print(f"  - {error}")
+        else:
+            legal.append(team)
+            print("LEGAL")
+    print(f"\nSummary: {len(legal)} legal, {len(illegal)} illegal out of {len(teams)} teams")
+    
+    print("Legal teams:")
+    for team in legal:
+        print(f"  {team.team_name}")
+    
+    print("Illegal teams:")
+    for team in illegal:
+        print(f"  {team.team_name}")
  
  
+
 if __name__ == "__main__":
-   
-   main()
+    main()
 
 
 

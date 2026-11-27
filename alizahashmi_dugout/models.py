@@ -1,3 +1,12 @@
+from alizahashmi_dugout.rules import (
+    check_players_count,
+    check_budget,
+    check_franchise_limit,
+    check_roles,
+    check_captains,
+)
+
+
 class Player:
     """one real cricketer in psl player list ."""
 
@@ -52,11 +61,52 @@ class FantasyTeam :
     
     def set_captain(self, captain, vice_captain) :
         self.captain = captain
-        self.vice_captain =  vice_captain  
+        self.vice_captain =  vice_captain
+
+    def count_by_franchise(self):
+        """Return a dict of franchise name  ->  number of players from it."""
+
+        counts  =  {}
+        for player in self.players:
+            # .get(key, 0) gives 0 the first time we see a franchise
+            counts[player.franchise]  =  counts.get(player.franchise, 0) + 1
+            return counts
+
+    def check_rules(self):
+        """Return a list of rule violations. An empty list means the team is legal."""
+        errors = []
+        errors.extend(check_players_count(self))
+        errors.extend(check_budget(self))
+        errors.extend(check_franchise_limit(self))
+        errors.extend(check_roles(self))
+        errors.extend(check_captains(self))
+        return errors    
+              
         
-    
     def __str__(self) :
         size = len(self.players)
         cost = self.total_credits()
         return f"{self.team_name} (owner : {self.owner}, {size} players, {cost} cr)"
 
+class League:
+    """A collection of FantasyTeams, with methods to look up and rank them."""
+ 
+    def __init__(self, name):
+        self.name = name
+        self.teams = {}  # owner name -> FantasyTeam
+ 
+    def add_team(self, team):
+        self.teams[team.owner] = team
+ 
+    def find_team(self, owner):
+        """Return the FantasyTeam for the given owner, or None if not found."""
+        return self.teams.get(owner)
+ 
+    def legal_teams(self):
+        """Return a list of the teams that break no rules."""
+        return [team for team in self.teams.values() if not team.check_rules()]
+ 
+    def rank_teams(self):
+        """Return a list of teams sorted by total credits (lowest first)."""
+        # self.teams is a dict, so sort its values (the teams), not its keys
+        return sorted(self.teams.values(), key=lambda team: team.total_credits())
