@@ -30,8 +30,8 @@ def load_team(path,players):
             return team_from_row(row,players)
 
     return None    
-                       
- 
+
+
                   
 def load_teams(path, players):
     """Return a list of every team in a teams CSV file."""
@@ -40,4 +40,3 @@ def load_teams(path, players):
         for row in csv.DictReader(f):
             teams.append(team_from_row(row,players))
     return teams        
-

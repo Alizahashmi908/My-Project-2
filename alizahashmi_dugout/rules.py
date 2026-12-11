@@ -3,7 +3,7 @@ MAX_CREDITS = 100
 MAX_FROM_ONE_FRANCHISE = 7
 
 
-# role -> (minimum, maximum) numberof playersallowed in a team
+# role -> (minimum, maximum) number of players allowed in a team
 ROLE_LIMITS = {
     "WK": (1, 2),
     "BAT": (3, 5),
@@ -65,4 +65,3 @@ def check_captains(team):
     if team.captain == team.vice_captain:
         errors.append("Captain and vice-captain cannot be the same player")
     return errors
-
