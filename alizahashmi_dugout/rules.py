@@ -26,7 +26,6 @@ def check_budget(team):
         return [f"Team has {total} credits, but maximum is {MAX_CREDITS}"]
     return []
 
-
 def check_franchise_limit(team):
     """No more than MAX_FROM_ONE_FRANCHISE players from a single franchise."""
     errors = []
@@ -65,3 +64,17 @@ def check_captains(team):
     if team.captain == team.vice_captain:
         errors.append("Captain and vice-captain cannot be the same player")
     return errors
+
+def check_no_duplicates(team):
+    """Players must appear once in the team. """
+    errors  =  []
+    seen  =  set()
+
+    for player in team.players:
+        if player.name in seen:
+            errors.append(
+                f"Duplicate playerfound:{player.name}"
+            )
+        else:
+                seen.add(player.name)
+    return errors 
